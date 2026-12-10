@@ -1,5 +1,7 @@
 import { memo } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import AdminDashboardPage from '../pages/AdminDashboardPage'
+import AdminLoginPage from '../pages/AdminLoginPage'
 import DashboardPage from '../pages/DashboardPage'
 import EventFormPage from '../pages/EventFormPage'
 import EventManagePage from '../pages/EventManagePage'
@@ -12,6 +14,7 @@ import PublicEventPage from '../pages/PublicEventPage'
 import RegisterPage from '../pages/RegisterPage'
 import RegistrationConfirmationPage from '../pages/RegistrationConfirmationPage'
 import RegistrationSetupPage from '../pages/RegistrationSetupPage'
+import AdminRoute from './AdminRoute'
 import GuestRoute from './GuestRoute'
 import ProtectedRoute from './ProtectedRoute'
 
@@ -35,6 +38,10 @@ const AppRouter = () => {
           path="/dashboard/events/:eventId/participants/:registrationId"
           element={<ParticipantDetailPage />}
         />
+      </Route>
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route element={<AdminRoute />}>
+        <Route path="/admin" element={<AdminDashboardPage />} />
       </Route>
       <Route path="/event/:slug/confirmation/:code" element={<RegistrationConfirmationPage />} />
       <Route path="/event/:slug" element={<PublicEventPage />} />

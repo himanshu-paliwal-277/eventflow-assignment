@@ -10,6 +10,7 @@ export const fieldTypeOptions: { value: FieldType; label: string }[] = [
   { value: 'radio', label: 'Radio' },
   { value: 'checkbox', label: 'Checkbox' },
   { value: 'date', label: 'Date' },
+  { value: 'file', label: 'File upload' },
 ]
 
 const choiceTypes = new Set<FieldType>(['dropdown', 'radio', 'checkbox'])

@@ -58,6 +58,10 @@ export const login = asyncHandler(async (req, res) => {
     throw new ApiError(401, "Email or password is incorrect");
   }
 
+  if (organization.active === false) {
+    throw new ApiError(403, "This organization has been deactivated");
+  }
+
   sendOrganization(res, 200, "Logged in", organization);
 });
 

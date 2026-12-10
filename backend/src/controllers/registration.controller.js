@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { Event, toEventResponse } from "../models/event.model.js";
 import { Registration } from "../models/registration.model.js";
 import { deliverRegistrationEmail } from "../services/mail.service.js";
+import { uploadDocument } from "../services/upload.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { isRegistrationConfigured } from "../utils/registrationDefaults.js";
@@ -90,6 +91,10 @@ export const publishEvent = asyncHandler(async (req, res) => {
     throw new ApiError(400, "A cancelled event cannot be published");
   }
 
+  if (event.takenDown) {
+    throw new ApiError(400, "This event was taken down by the platform");
+  }
+
   if (!isRegistrationConfigured(event)) {
     throw new ApiError(400, "Save the form and ticket categories before publishing");
   }
@@ -112,6 +117,7 @@ export const getPublicEvent = asyncHandler(async (req, res) => {
   const event = await Event.findOne({
     slug: req.params.slug,
     status: { $in: ["published", "cancelled"] },
+    takenDown: { $ne: true },
   });
 
   if (!event || (event.status === "published" && !isRegistrationConfigured(event))) {
@@ -134,6 +140,7 @@ export const registerForEvent = asyncHandler(async (req, res) => {
   const event = await Event.findOne({
     slug: req.params.slug,
     status: "published",
+    takenDown: { $ne: true },
   });
 
   if (!event || !isRegistrationConfigured(event)) {
@@ -180,6 +187,7 @@ export const registerForEvent = asyncHandler(async (req, res) => {
     {
       _id: event._id,
       status: "published",
+      takenDown: { $ne: true },
       registrationsClosed: { $ne: true },
       $expr: {
         $and: [
@@ -262,6 +270,36 @@ export const registerForEvent = asyncHandler(async (req, res) => {
     success: true,
     message: "Registration complete",
     data: toConfirmation(registration, event),
+  });
+});
+
+export const uploadRegistrationFile = asyncHandler(async (req, res) => {
+  const event = await Event.findOne({
+    slug: req.params.slug,
+    status: "published",
+    takenDown: { $ne: true },
+  });
+
+  if (!event || !isRegistrationConfigured(event)) {
+    throw new ApiError(404, "Event not found");
+  }
+
+  const availability = registrationState(event);
+
+  if (availability.registrationState !== "open") {
+    throw new ApiError(400, availability.registrationMessage || "Registration is closed");
+  }
+
+  if (!req.file) {
+    throw new ApiError(400, "Choose a file");
+  }
+
+  const stored = await uploadDocument(req.file.buffer, "registrations", req.file.mimetype);
+
+  res.status(201).json({
+    success: true,
+    message: "File uploaded",
+    data: { url: stored.url },
   });
 });
 

@@ -27,11 +27,17 @@ export type TicketStat = {
   remaining: number
 }
 
+export type DailyRegistration = {
+  date: string
+  count: number
+}
+
 export type ParticipantStats = {
   totalRegistrations: number
   registrationLimit: number
   seatsRemaining: number
   tickets: TicketStat[]
+  registrationsByDay: DailyRegistration[]
 }
 
 export type ParticipantList = {

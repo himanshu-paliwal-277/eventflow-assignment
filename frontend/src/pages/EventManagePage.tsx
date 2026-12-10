@@ -22,6 +22,7 @@ import StatusScreen from '../components/ui/StatusScreen'
 import TextField from '../components/ui/TextField'
 import StatCard from '../features/dashboard/StatCard'
 import { eventStatusLabel } from '../features/events/eventStatus'
+import RegistrationChart from '../features/events/RegistrationChart'
 import type { ParticipantFilters } from '../types/participant'
 
 const filtersFromParams = (params: URLSearchParams): ParticipantFilters => ({
@@ -145,14 +146,20 @@ const EventManagePage = () => {
             <Link to={`/dashboard/events/${event.id}/edit`}>Edit details</Link>
             <Link to={`/dashboard/events/${event.id}/builder`}>Landing page</Link>
             <Link to={`/dashboard/events/${event.id}/registration`}>Form and tickets</Link>
-            {event.status === 'published' && (
+            {event.status === 'published' && !event.takenDown && (
               <a href={`/event/${event.slug}`}>Public page</a>
             )}
           </div>
         </div>
 
+        {event.takenDown && (
+          <div className="mt-4">
+            <Alert>This event was taken down by the platform. Visitors cannot open the public page.</Alert>
+          </div>
+        )}
+
         <div className="mt-6 flex flex-wrap gap-3">
-          {event.status === 'draft' && (
+          {event.status === 'draft' && !event.takenDown && (
             <Button type="button" isLoading={action.isPending} onClick={() => action.mutate('publish')}>
               Publish
             </Button>
@@ -225,6 +232,8 @@ const EventManagePage = () => {
           <StatCard label="Registrations" value={stats.totalRegistrations} />
           <StatCard label="Seats remaining" value={stats.seatsRemaining} />
         </section>
+
+        <RegistrationChart days={stats.registrationsByDay ?? []} />
 
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 className="font-semibold text-slate-900">By ticket</h2>

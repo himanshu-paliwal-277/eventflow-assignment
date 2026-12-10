@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import type { EventItem } from '../../types/event'
-import type { LandingPageConfig, LandingSection, LandingTheme } from '../../types/landing'
+import type { LandingPageConfig, LandingSection, LandingTemplate, LandingTheme } from '../../types/landing'
 import { formatEventWhen } from '../events/eventFormat'
 import { fontStack } from './sectionCatalog'
 
@@ -13,6 +13,7 @@ type SectionViewProps = {
   section: LandingSection
   event: EventItem
   theme: LandingTheme
+  layout: LandingTemplate
 }
 
 const shell = 'mx-auto w-full max-w-4xl px-6 py-14'
@@ -21,8 +22,30 @@ const EmptyNote = ({ children }: { children: string }) => {
   return <p className="text-sm opacity-70">{children}</p>
 }
 
-const HeroView = ({ section, event, theme }: SectionViewProps & { section: Extract<LandingSection, { type: 'hero' }> }) => {
+const HeroView = ({ section, event, theme, layout }: SectionViewProps & { section: Extract<LandingSection, { type: 'hero' }> }) => {
   const image = section.imageUrl || event.bannerUrl
+
+  if (layout === 'poster') {
+    return (
+      <section className="px-6 py-20 text-center sm:py-28" style={{ color: theme.textColor }}>
+        <p className="text-sm font-semibold tracking-[0.2em] uppercase" style={{ color: theme.primaryColor }}>
+          {event.category} · {event.mode === 'online' ? 'Online' : 'In person'}
+        </p>
+        <h1 className="mx-auto mt-4 max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl">
+          {section.heading || event.name}
+        </h1>
+        {section.subtitle && (
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-7 opacity-80">{section.subtitle}</p>
+        )}
+        <p className="mt-6 text-sm font-medium">
+          {formatEventWhen(event.date, event.startTime, event.endTime)} · {event.venue}
+        </p>
+        {image && (
+          <img src={image} alt="" className="mx-auto mt-10 h-72 w-full max-w-3xl rounded-3xl object-cover" />
+        )}
+      </section>
+    )
+  }
 
   return (
     <section className="relative overflow-hidden">
@@ -231,10 +254,10 @@ const ContactView = ({ section, theme }: { section: Extract<LandingSection, { ty
   )
 }
 
-const SectionView = ({ section, event, theme }: SectionViewProps) => {
+const SectionView = ({ section, event, theme, layout }: SectionViewProps) => {
   switch (section.type) {
     case 'hero':
-      return <HeroView section={section} event={event} theme={theme} />
+      return <HeroView section={section} event={event} theme={theme} layout={layout} />
     case 'about':
       return <AboutView section={section} theme={theme} />
     case 'schedule':
@@ -253,17 +276,43 @@ const SectionView = ({ section, event, theme }: SectionViewProps) => {
 }
 
 const LandingView = ({ event, page }: LandingViewProps) => {
+  const poster = page.template === 'poster'
+
   return (
     <article
       style={{
-        backgroundColor: page.theme.backgroundColor,
+        background: poster
+          ? `linear-gradient(180deg, ${page.theme.primaryColor}22, ${page.theme.backgroundColor} 320px)`
+          : page.theme.backgroundColor,
         color: page.theme.textColor,
         fontFamily: fontStack(page.theme.fontFamily),
       }}
     >
-      {page.sections.map((section) => (
-        <SectionView key={section.id} section={section} event={event} theme={page.theme} />
-      ))}
+      {page.sections.map((section) => {
+        const view = (
+          <SectionView
+            section={section}
+            event={event}
+            theme={page.theme}
+            layout={page.template}
+          />
+        )
+
+        if (!poster || section.type === 'hero') {
+          return <div key={section.id}>{view}</div>
+        }
+
+        return (
+          <div key={section.id} className="mx-auto max-w-4xl px-6 py-3">
+            <div
+              className="rounded-3xl border-l-8 bg-white/80 shadow-sm"
+              style={{ borderColor: page.theme.primaryColor }}
+            >
+              {view}
+            </div>
+          </div>
+        )
+      })}
     </article>
   )
 }

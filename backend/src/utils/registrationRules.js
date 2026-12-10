@@ -107,6 +107,30 @@ export const validateAnswers = (fields, answers) => {
   for (const field of fields) {
     const raw = submitted.get(field.id);
 
+    if (field.type === "file") {
+      const fileUrl = typeof raw === "string" ? raw.trim() : "";
+
+      if (field.required && fileUrl === "") {
+        invalid(details, field.id, `${field.label} is required`);
+      }
+
+      if (fileUrl && !/^https?:\/\/\S+$/.test(fileUrl)) {
+        invalid(details, field.id, "Upload a JPG, PNG, WEBP, or PDF");
+      }
+
+      if (fileUrl.length > 2000) {
+        invalid(details, field.id, `${field.label} is too long`);
+      }
+
+      stored.push({
+        fieldId: field.id,
+        label: field.label,
+        type: field.type,
+        value: fileUrl,
+      });
+      continue;
+    }
+
     if (field.type === "checkbox") {
       const selected = Array.isArray(raw)
         ? [...new Set(raw.map((item) => String(item).trim()).filter(Boolean))]

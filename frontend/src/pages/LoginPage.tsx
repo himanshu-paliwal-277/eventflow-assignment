@@ -14,6 +14,10 @@ const LoginPage = () => {
           <Link to="/register" className="font-medium text-teal-700">
             Create an account
           </Link>
+          <span className="mx-2 text-slate-300">·</span>
+          <Link to="/admin/login" className="font-medium text-teal-700">
+            Platform admin
+          </Link>
         </>
       }
     >

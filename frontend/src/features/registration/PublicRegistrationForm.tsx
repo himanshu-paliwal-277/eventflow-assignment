@@ -2,9 +2,10 @@ import { useMutation } from '@tanstack/react-query'
 import { memo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ApiRequestError } from '../../api/client'
-import { submitRegistration } from '../../api/registration'
+import { submitRegistration, uploadRegistrationFile } from '../../api/registration'
 import Alert from '../../components/ui/Alert'
 import Button from '../../components/ui/Button'
+import FileField from '../../components/ui/FileField'
 import SelectField from '../../components/ui/SelectField'
 import TextArea from '../../components/ui/TextArea'
 import TextField from '../../components/ui/TextField'
@@ -28,6 +29,8 @@ const PublicRegistrationForm = ({ event }: PublicRegistrationFormProps) => {
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>({})
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState('')
+  const [fileNames, setFileNames] = useState<Record<string, string>>({})
+  const [uploadingField, setUploadingField] = useState('')
 
   const registration = useMutation({
     mutationFn: () =>
@@ -182,6 +185,53 @@ const PublicRegistrationForm = ({ event }: PublicRegistrationFormProps) => {
                 )
               }
 
+              if (field.type === 'file') {
+                return (
+                  <FileField
+                    key={field.id}
+                    label={field.label}
+                    required={field.required}
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    error={fieldErrors[field.id]}
+                    fileName={
+                      fileNames[field.id] ||
+                      (typeof answers[field.id] === 'string' && answers[field.id]
+                        ? 'File uploaded'
+                        : '')
+                    }
+                    disabled={uploadingField === field.id}
+                    onChange={(change) => {
+                      const file = change.target.files?.[0]
+
+                      if (!file) {
+                        return
+                      }
+
+                      setUploadingField(field.id)
+                      setFormError('')
+                      void uploadRegistrationFile(event.slug, file)
+                        .then((url) => {
+                          setAnswer(field.id, url)
+                          setFileNames((current) => ({ ...current, [field.id]: file.name }))
+                          setFieldErrors((current) => ({ ...current, [field.id]: '' }))
+                        })
+                        .catch((error: unknown) => {
+                          if (error instanceof ApiRequestError) {
+                            setFieldErrors((current) => ({ ...current, [field.id]: error.message }))
+                            return
+                          }
+
+                          setFieldErrors((current) => ({
+                            ...current,
+                            [field.id]: 'The file could not be uploaded.',
+                          }))
+                        })
+                        .finally(() => setUploadingField(''))
+                    }}
+                  />
+                )
+              }
+
               if (field.type === 'radio' || field.type === 'checkbox') {
                 const selected = answers[field.id]
                 return (
@@ -249,7 +299,7 @@ const PublicRegistrationForm = ({ event }: PublicRegistrationFormProps) => {
               )
             })}
 
-            <Button type="submit" isLoading={registration.isPending}>
+            <Button type="submit" isLoading={registration.isPending || Boolean(uploadingField)}>
               Complete registration
             </Button>
           </form>

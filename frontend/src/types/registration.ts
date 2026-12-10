@@ -8,6 +8,7 @@ export const fieldTypes = [
   'radio',
   'checkbox',
   'date',
+  'file',
 ] as const
 
 export type FieldType = (typeof fieldTypes)[number]

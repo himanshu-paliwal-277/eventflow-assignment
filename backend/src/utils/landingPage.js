@@ -84,7 +84,10 @@ export const resolveLandingPage = (event) => {
   const page = event.landingPage;
 
   if (page?.theme && Array.isArray(page.sections)) {
-    return page;
+    return {
+      ...page,
+      template: page.template === "poster" ? "poster" : "classic",
+    };
   }
 
   return buildDefaultLandingPage(event);

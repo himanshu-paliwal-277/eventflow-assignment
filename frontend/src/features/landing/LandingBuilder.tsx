@@ -1,3 +1,5 @@
+import { DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd'
+import type { DropResult } from '@hello-pangea/dnd'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { memo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -7,8 +9,8 @@ import Alert from '../../components/ui/Alert'
 import Button from '../../components/ui/Button'
 import SelectField from '../../components/ui/SelectField'
 import type { EventDetails } from '../../types/event'
-import type { LandingFont, LandingPageConfig, SectionType } from '../../types/landing'
-import { landingFonts } from '../../types/landing'
+import type { LandingFont, LandingPageConfig, LandingTemplate, SectionType } from '../../types/landing'
+import { landingFonts, landingTemplates } from '../../types/landing'
 import LandingView from './LandingView'
 import SectionEditor from './SectionEditor'
 import { blankSection, sectionLabel, sectionTypes } from './sectionCatalog'
@@ -43,6 +45,20 @@ const LandingBuilder = ({ event }: LandingBuilderProps) => {
     },
   })
 
+  const onDragEnd = (result: DropResult) => {
+    if (!result.destination || result.destination.index === result.source.index) {
+      return
+    }
+
+    setSavedNote('')
+    setPage((current) => {
+      const sections = [...current.sections]
+      const [item] = sections.splice(result.source.index, 1)
+      sections.splice(result.destination?.index ?? result.source.index, 0, item)
+      return { ...current, sections }
+    })
+  }
+
   const moveSection = (index: number, direction: -1 | 1) => {
     setSavedNote('')
     setPage((current) => {
@@ -68,8 +84,24 @@ const LandingBuilder = ({ event }: LandingBuilderProps) => {
   return (
     <div className="space-y-8">
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">Colors and font</h2>
-        <p className="mt-1 text-sm text-slate-500">Classic template</p>
+        <h2 className="text-lg font-semibold text-slate-900">Template, colors, and font</h2>
+        <div className="mt-4 max-w-xs">
+          <SelectField
+            label="Template"
+            value={page.template}
+            options={landingTemplates.map((template) => ({
+              value: template,
+              label: template === 'classic' ? 'Classic' : 'Poster',
+            }))}
+            onChange={(event) => {
+              setSavedNote('')
+              setPage((current) => ({
+                ...current,
+                template: event.target.value as LandingTemplate,
+              }))
+            }}
+          />
+        </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-slate-700">Primary</span>
@@ -159,14 +191,30 @@ const LandingBuilder = ({ event }: LandingBuilderProps) => {
           </Button>
         </div>
 
-        <div className="mt-6 space-y-4">
+        <DragDropContext onDragEnd={onDragEnd}>
+          <Droppable droppableId="landing-sections">
+            {(provided) => (
+              <div ref={provided.innerRef} {...provided.droppableProps} className="mt-6 space-y-4">
           {page.sections.map((section, index) => (
-            <article key={section.id} className="rounded-xl border border-slate-200 p-4">
+            <Draggable key={section.id} draggableId={section.id} index={index}>
+              {(dragProvided) => (
+            <article
+              ref={dragProvided.innerRef}
+              {...dragProvided.draggableProps}
+              className="rounded-xl border border-slate-200 bg-white p-4"
+            >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-medium text-slate-900">
                   {index + 1}. {sectionLabel(section.type)}
                 </h3>
                 <div className="flex gap-2">
+                  <button
+                    type="button"
+                    className="inline-flex h-11 items-center rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700"
+                    {...dragProvided.dragHandleProps}
+                  >
+                    Drag
+                  </button>
                   <Button
                     type="button"
                     variant="secondary"
@@ -209,11 +257,17 @@ const LandingBuilder = ({ event }: LandingBuilderProps) => {
                 }}
               />
             </article>
+              )}
+            </Draggable>
           ))}
+          {provided.placeholder}
           {page.sections.length === 0 && (
             <p className="text-sm text-slate-500">Add a section to start the page.</p>
           )}
-        </div>
+              </div>
+            )}
+          </Droppable>
+        </DragDropContext>
       </section>
 
       {error && <Alert>{error}</Alert>}

@@ -10,7 +10,8 @@ export const errorHandler = (err, req, res, next) => {
   if (err.name === "MulterError" && err.code === "LIMIT_FILE_SIZE") {
     res.status(400).json({
       success: false,
-      message: "Image must be 5 MB or smaller",
+      message:
+        err.field === "file" ? "File must be 5 MB or smaller" : "Image must be 5 MB or smaller",
       details: null,
     });
     return;

@@ -25,6 +25,10 @@ export const requireAuth = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Please log in again");
   }
 
+  if (organization.active === false) {
+    throw new ApiError(401, "This organization has been deactivated");
+  }
+
   req.organization = organization;
   next();
 });

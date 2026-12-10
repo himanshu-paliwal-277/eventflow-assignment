@@ -122,7 +122,7 @@ const contact = z.object({
 
 export const landingPageSchema = z.object({
   body: z.object({
-    template: z.literal("classic"),
+    template: z.enum(["classic", "poster"]),
     theme: z.object({
       primaryColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Choose a primary color"),
       backgroundColor: z

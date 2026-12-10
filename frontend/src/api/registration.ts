@@ -55,6 +55,22 @@ export const submitRegistration = async (
   return body.data
 }
 
+export const uploadRegistrationFile = async (slug: string, file: File) => {
+  const formData = new FormData()
+  formData.set('file', file)
+  const response = await api(`/public/events/${slug}/files`, {
+    method: 'POST',
+    body: formData,
+  })
+
+  if (!response.ok) {
+    throw await readApiError(response)
+  }
+
+  const body = (await response.json()) as { data: { url: string } }
+  return body.data.url
+}
+
 export const fetchConfirmation = async (code: string) => {
   const response = await api(`/public/registrations/${code}`)
 

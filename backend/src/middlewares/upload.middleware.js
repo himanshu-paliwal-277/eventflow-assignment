@@ -24,3 +24,18 @@ export const upload = multer({
   fileFilter,
   limits: { fileSize: 5 * 1024 * 1024 },
 });
+
+const documentTypes = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
+
+export const registrationFileUpload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, callback) => {
+    if (documentTypes.has(file.mimetype)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new ApiError(400, "File must be a JPG, PNG, WEBP, or PDF"));
+  },
+});

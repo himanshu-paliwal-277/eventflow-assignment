@@ -1,6 +1,12 @@
 import type { EventItem } from '../../types/event'
 
-export const eventStatusLabel = (event: Pick<EventItem, 'status' | 'registrationsClosed'>) => {
+export const eventStatusLabel = (
+  event: Pick<EventItem, 'status' | 'registrationsClosed' | 'takenDown'>,
+) => {
+  if (event.takenDown) {
+    return 'Taken down'
+  }
+
   if (event.status === 'cancelled') {
     return 'Cancelled'
   }

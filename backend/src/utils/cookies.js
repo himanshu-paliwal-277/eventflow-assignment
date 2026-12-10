@@ -17,3 +17,14 @@ export const setAuthCookie = (res, token) => {
 export const clearAuthCookie = (res) => {
   res.clearCookie("token", cookieOptions);
 };
+
+export const setAdminCookie = (res, token) => {
+  res.cookie("adminToken", token, {
+    ...cookieOptions,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+};
+
+export const clearAdminCookie = (res) => {
+  res.clearCookie("adminToken", cookieOptions);
+};

@@ -36,6 +36,8 @@ const envSchema = z.object({
   SMTP_USER: optionalText,
   SMTP_PASS: optionalText,
   EMAIL_FROM: optionalText,
+  ADMIN_EMAIL: optionalText,
+  ADMIN_PASSWORD: optionalText,
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const id = z.string().trim().min(1).max(80);
 const choiceTypes = ["dropdown", "radio", "checkbox"];
-const plainTypes = ["short_text", "long_text", "email", "phone", "number", "date"];
+const plainTypes = ["short_text", "long_text", "email", "phone", "number", "date", "file"];
 
 const field = z.object({
   id,

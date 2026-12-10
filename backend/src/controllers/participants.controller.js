@@ -58,6 +58,27 @@ const toParticipant = (registration) => ({
   createdAt: registration.createdAt,
 });
 
+const registrationsByDay = async (event) => {
+  const rows = await Registration.aggregate([
+    { $match: { eventId: event._id, organizationId: event.organizationId } },
+    {
+      $group: {
+        _id: {
+          $dateToString: {
+            format: "%Y-%m-%d",
+            date: "$createdAt",
+            timezone: "Asia/Kolkata",
+          },
+        },
+        count: { $sum: 1 },
+      },
+    },
+    { $sort: { _id: 1 } },
+  ]);
+
+  return rows.map((row) => ({ date: row._id, count: row.count }));
+};
+
 const eventStats = (event) => {
   const totalRegistrations = event.registrationCount ?? 0;
   const registrationLimit = event.registrationLimit ?? 0;
@@ -103,7 +124,10 @@ export const listParticipants = asyncHandler(async (req, res) => {
     success: true,
     message: "Participants loaded",
     data: {
-      stats: eventStats(event),
+      stats: {
+        ...eventStats(event),
+        registrationsByDay: await registrationsByDay(event),
+      },
       participants: participants.map(toParticipant),
     },
   });

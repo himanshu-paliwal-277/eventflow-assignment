@@ -17,6 +17,7 @@ const organizationSchema = new mongoose.Schema(
       url: { type: String, default: null },
       publicId: { type: String, default: null },
     },
+    active: { type: Boolean, default: true },
   },
   { timestamps: true }
 );
@@ -30,5 +31,6 @@ export const toOrganizationResponse = (organization) => ({
   phone: organization.phone,
   description: organization.description ?? "",
   logoUrl: organization.logo?.url ?? null,
+  active: organization.active !== false,
   createdAt: organization.createdAt,
 });

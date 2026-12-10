@@ -5,5 +5,6 @@ export type Organization = {
   phone: string
   description: string
   logoUrl: string | null
+  active: boolean
   createdAt: string
 }

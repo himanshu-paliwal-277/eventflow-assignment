@@ -61,6 +61,7 @@ const eventSchema = new mongoose.Schema(
     registrationLimit: { type: Number, default: null },
     registrationCount: { type: Number, default: 0 },
     registrationsClosed: { type: Boolean, default: false },
+    takenDown: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
@@ -85,6 +86,7 @@ export const toEventSummary = (event) => ({
   logoUrl: event.logo?.url ?? null,
   status: event.status,
   registrationsClosed: Boolean(event.registrationsClosed),
+  takenDown: Boolean(event.takenDown),
   createdAt: event.createdAt,
   updatedAt: event.updatedAt,
 });

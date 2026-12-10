@@ -111,8 +111,12 @@ export type LandingSection =
 
 export type SectionType = LandingSection['type']
 
+export const landingTemplates = ['classic', 'poster'] as const
+
+export type LandingTemplate = (typeof landingTemplates)[number]
+
 export type LandingPageConfig = {
-  template: 'classic'
+  template: LandingTemplate
   theme: LandingTheme
   sections: LandingSection[]
 }

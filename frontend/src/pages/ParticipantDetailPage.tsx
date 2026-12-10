@@ -1,17 +1,26 @@
 import { useQuery } from '@tanstack/react-query'
-import { memo } from 'react'
+import { memo, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchEvent } from '../api/events'
 import { fetchParticipant } from '../api/participants'
+import type { ParticipantAnswer } from '../types/participant'
 import AppHeader from '../components/layout/AppHeader'
 import StatusScreen from '../components/ui/StatusScreen'
 
-const displayValue = (value: string | string[]) => {
-  if (Array.isArray(value)) {
-    return value.length > 0 ? value.join(', ') : '—'
+const displayValue = (answer: ParticipantAnswer): ReactNode => {
+  if (Array.isArray(answer.value)) {
+    return answer.value.length > 0 ? answer.value.join(', ') : '—'
   }
 
-  return value || '—'
+  if (answer.type === 'file' && answer.value) {
+    return (
+      <a href={answer.value} target="_blank" rel="noreferrer" className="font-medium text-teal-700">
+        View file
+      </a>
+    )
+  }
+
+  return answer.value || '—'
 }
 
 const ParticipantDetailPage = () => {
@@ -74,7 +83,7 @@ const ParticipantDetailPage = () => {
           {participant.answers.map((answer, index) => (
             <div key={`${answer.label}-${index}`}>
               <p className="text-sm text-slate-500">{answer.label}</p>
-              <p className="mt-1 text-slate-900">{displayValue(answer.value)}</p>
+              <p className="mt-1 text-slate-900">{displayValue(answer)}</p>
             </div>
           ))}
         </section>
