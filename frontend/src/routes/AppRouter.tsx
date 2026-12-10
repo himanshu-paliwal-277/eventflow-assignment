@@ -2,6 +2,8 @@ import { memo } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import DashboardPage from '../pages/DashboardPage'
 import EventFormPage from '../pages/EventFormPage'
+import EventManagePage from '../pages/EventManagePage'
+import ParticipantDetailPage from '../pages/ParticipantDetailPage'
 import HomePage from '../pages/HomePage'
 import LandingBuilderPage from '../pages/LandingBuilderPage'
 import LandingPreviewPage from '../pages/LandingPreviewPage'
@@ -28,6 +30,11 @@ const AppRouter = () => {
         <Route path="/dashboard/events/:eventId/builder" element={<LandingBuilderPage />} />
         <Route path="/dashboard/events/:eventId/preview" element={<LandingPreviewPage />} />
         <Route path="/dashboard/events/:eventId/registration" element={<RegistrationSetupPage />} />
+        <Route path="/dashboard/events/:eventId/manage" element={<EventManagePage />} />
+        <Route
+          path="/dashboard/events/:eventId/participants/:registrationId"
+          element={<ParticipantDetailPage />}
+        />
       </Route>
       <Route path="/event/:slug/confirmation/:code" element={<RegistrationConfirmationPage />} />
       <Route path="/event/:slug" element={<PublicEventPage />} />

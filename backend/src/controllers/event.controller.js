@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { Event, toEventResponse, toEventSummary } from "../models/event.model.js";
+import { Registration } from "../models/registration.model.js";
 import { uploadImage } from "../services/upload.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
@@ -103,5 +104,67 @@ export const updateEvent = asyncHandler(async (req, res) => {
     success: true,
     message: "Event updated",
     data: toEventResponse(event),
+  });
+});
+
+const respondWithEvent = (res, message, event) => {
+  res.status(200).json({
+    success: true,
+    message,
+    data: toEventResponse(event),
+  });
+};
+
+export const unpublishEvent = asyncHandler(async (req, res) => {
+  const event = await findOwnedEvent(req.organization._id, req.params.id);
+
+  if (event.status === "cancelled") {
+    throw new ApiError(400, "A cancelled event cannot be unpublished");
+  }
+
+  event.status = "draft";
+  await event.save();
+  respondWithEvent(res, "Event unpublished", event);
+});
+
+export const cancelEvent = asyncHandler(async (req, res) => {
+  const event = await findOwnedEvent(req.organization._id, req.params.id);
+  event.status = "cancelled";
+  await event.save();
+  respondWithEvent(res, "Event cancelled", event);
+});
+
+export const closeRegistrations = asyncHandler(async (req, res) => {
+  const event = await findOwnedEvent(req.organization._id, req.params.id);
+  event.registrationsClosed = true;
+  await event.save();
+  respondWithEvent(res, "Registrations closed", event);
+});
+
+export const reopenRegistrations = asyncHandler(async (req, res) => {
+  const event = await findOwnedEvent(req.organization._id, req.params.id);
+
+  if (event.status === "cancelled") {
+    throw new ApiError(400, "A cancelled event cannot take registrations");
+  }
+
+  event.registrationsClosed = false;
+  await event.save();
+  respondWithEvent(res, "Registrations reopened", event);
+});
+
+export const deleteEvent = asyncHandler(async (req, res) => {
+  const event = await findOwnedEvent(req.organization._id, req.params.id);
+
+  await Registration.deleteMany({
+    eventId: event._id,
+    organizationId: event.organizationId,
+  });
+  await event.deleteOne();
+
+  res.status(200).json({
+    success: true,
+    message: "Event deleted",
+    data: null,
   });
 });

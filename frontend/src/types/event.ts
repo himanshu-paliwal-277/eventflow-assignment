@@ -36,6 +36,7 @@ export type EventItem = {
   bannerUrl: string | null
   logoUrl: string | null
   status: 'draft' | 'published' | 'cancelled'
+  registrationsClosed: boolean
   createdAt: string
   updatedAt: string
 }

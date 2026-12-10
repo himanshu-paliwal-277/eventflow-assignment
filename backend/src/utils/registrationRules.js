@@ -28,6 +28,24 @@ export const registrationState = (event, today = localDateString()) => {
     ),
   }));
 
+  if (event.status === "cancelled") {
+    return {
+      registrationState: "closed",
+      registrationMessage: "This event has been cancelled.",
+      seatsRemaining,
+      tickets,
+    };
+  }
+
+  if (event.registrationsClosed) {
+    return {
+      registrationState: "closed",
+      registrationMessage: "Registration is closed.",
+      seatsRemaining,
+      tickets,
+    };
+  }
+
   if (today < event.registrationOpens) {
     return {
       registrationState: "scheduled",

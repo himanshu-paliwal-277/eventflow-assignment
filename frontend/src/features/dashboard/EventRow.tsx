@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import type { EventItem } from '../../types/event'
 import { formatEventWhen } from '../events/eventFormat'
+import { eventStatusLabel } from '../events/eventStatus'
 
 type EventRowProps = {
   event: EventItem
@@ -17,7 +18,7 @@ const EventRow = ({ event }: EventRowProps) => {
           {event.venue}
         </span>
         <span className="mt-1 block text-xs font-medium uppercase tracking-wide text-slate-400">
-          {event.status}
+          {eventStatusLabel(event)}
         </span>
       </span>
       <span className="flex shrink-0 gap-2">
@@ -35,9 +36,15 @@ const EventRow = ({ event }: EventRowProps) => {
         </Link>
         <Link
           to={`/dashboard/events/${event.id}/registration`}
-          className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
         >
           Setup
+        </Link>
+        <Link
+          to={`/dashboard/events/${event.id}/manage`}
+          className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800"
+        >
+          Manage
         </Link>
       </span>
     </div>

@@ -39,6 +39,11 @@ const PublicEventPage = () => {
           </Link>
         </div>
       </header>
+      {event.status === 'cancelled' && (
+        <p className="bg-amber-50 px-6 py-3 text-center text-sm font-medium text-amber-900">
+          This event has been cancelled.
+        </p>
+      )}
       <LandingView event={event} page={event.landingPage} />
       <PublicRegistrationForm key={event.id} event={event} />
     </div>

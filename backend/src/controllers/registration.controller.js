@@ -106,10 +106,10 @@ export const publishEvent = asyncHandler(async (req, res) => {
 export const getPublicEvent = asyncHandler(async (req, res) => {
   const event = await Event.findOne({
     slug: req.params.slug,
-    status: "published",
+    status: { $in: ["published", "cancelled"] },
   });
 
-  if (!event || !isRegistrationConfigured(event)) {
+  if (!event || (event.status === "published" && !isRegistrationConfigured(event))) {
     throw new ApiError(404, "Event not found");
   }
 
@@ -175,6 +175,7 @@ export const registerForEvent = asyncHandler(async (req, res) => {
     {
       _id: event._id,
       status: "published",
+      registrationsClosed: { $ne: true },
       $expr: {
         $and: [
           { $lt: ["$registrationCount", "$registrationLimit"] },
@@ -208,7 +209,7 @@ export const registerForEvent = asyncHandler(async (req, res) => {
     },
     {
       arrayFilters: [{ "ticket.id": ticket.id }],
-      new: true,
+      returnDocument: "after",
     }
   );
 
