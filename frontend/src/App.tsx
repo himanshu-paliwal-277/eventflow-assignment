@@ -1,11 +1,14 @@
 import { memo } from 'react'
-import HomePage from './pages/HomePage'
+import { BrowserRouter } from 'react-router-dom'
 import QueryProvider from './providers/QueryProvider'
+import AppRouter from './routes/AppRouter'
 
 const App = () => {
   return (
     <QueryProvider>
-      <HomePage />
+      <BrowserRouter>
+        <AppRouter />
+      </BrowserRouter>
     </QueryProvider>
   )
 }

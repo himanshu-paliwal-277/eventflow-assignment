@@ -7,6 +7,24 @@ export const errorHandler = (err, req, res, next) => {
     return;
   }
 
+  if (err.name === "MulterError" && err.code === "LIMIT_FILE_SIZE") {
+    res.status(400).json({
+      success: false,
+      message: "Logo must be 5 MB or smaller",
+      details: null,
+    });
+    return;
+  }
+
+  if (err.code === 11000) {
+    res.status(409).json({
+      success: false,
+      message: "An organization with this email already exists",
+      details: null,
+    });
+    return;
+  }
+
   const statusCode = err instanceof ApiError ? err.statusCode : 500;
   const message =
     err instanceof ApiError ? err.message : "Internal server error";

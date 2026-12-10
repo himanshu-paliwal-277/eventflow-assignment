@@ -14,7 +14,12 @@ export const validate = (schema) => (req, res, next) => {
     next();
   } catch (error) {
     if (error instanceof ZodError) {
-      next(new ApiError(400, "Validation failed", error.flatten()));
+      const details = error.issues.map((issue) => ({
+        path: issue.path.filter((part) => part !== "body").join("."),
+        message: issue.message,
+      }));
+
+      next(new ApiError(400, "Validation failed", details));
       return;
     }
 

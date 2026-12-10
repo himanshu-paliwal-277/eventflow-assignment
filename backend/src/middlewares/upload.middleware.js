@@ -3,13 +3,20 @@ import { ApiError } from "../utils/ApiError.js";
 
 const storage = multer.memoryStorage();
 
+const allowedTypes = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+]);
+
 const fileFilter = (req, file, callback) => {
-  if (file.mimetype.startsWith("image/")) {
+  if (allowedTypes.has(file.mimetype)) {
     callback(null, true);
     return;
   }
 
-  callback(new ApiError(400, "Only image uploads are allowed"));
+  callback(new ApiError(400, "Logo must be a JPG, PNG, WEBP, or GIF image"));
 };
 
 export const upload = multer({
