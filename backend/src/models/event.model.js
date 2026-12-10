@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { resolveLandingPage } from "../utils/landingPage.js";
 
 const imageSchema = new mongoose.Schema(
   {
@@ -35,13 +36,17 @@ const eventSchema = new mongoose.Schema(
       enum: ["draft", "published", "cancelled"],
       default: "draft",
     },
+    landingPage: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
   },
   { timestamps: true }
 );
 
 export const Event = mongoose.model("Event", eventSchema);
 
-export const toEventResponse = (event) => ({
+export const toEventSummary = (event) => ({
   id: event._id,
   name: event.name,
   slug: event.slug,
@@ -60,4 +65,9 @@ export const toEventResponse = (event) => ({
   status: event.status,
   createdAt: event.createdAt,
   updatedAt: event.updatedAt,
+});
+
+export const toEventResponse = (event) => ({
+  ...toEventSummary(event),
+  landingPage: resolveLandingPage(event),
 });

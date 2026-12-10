@@ -1,8 +1,12 @@
-import type { EventFormValues, EventItem } from '../types/event'
+import type { EventDetails, EventFormValues, EventItem } from '../types/event'
 import { api, readApiError } from './client'
 
 type EventResponse = {
   data: EventItem
+}
+
+type EventDetailsResponse = {
+  data: EventDetails
 }
 
 export type EventPayload = EventFormValues & {
@@ -42,7 +46,7 @@ export const fetchEvent = async (eventId: string) => {
     throw await readApiError(response)
   }
 
-  const body = (await response.json()) as EventResponse
+  const body = (await response.json()) as EventDetailsResponse
   return body.data
 }
 

@@ -1,11 +1,12 @@
 import mongoose from "mongoose";
-import { Event, toEventResponse } from "../models/event.model.js";
+import { Event, toEventResponse, toEventSummary } from "../models/event.model.js";
 import { uploadImage } from "../services/upload.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { createUniqueSlug } from "../utils/eventSlug.js";
+import { buildDefaultLandingPage } from "../utils/landingPage.js";
 
-const findOwnedEvent = async (organizationId, eventId) => {
+export const findOwnedEvent = async (organizationId, eventId) => {
   if (!mongoose.isValidObjectId(eventId)) {
     throw new ApiError(404, "Event not found");
   }
@@ -43,6 +44,10 @@ export const createEvent = asyncHandler(async (req, res) => {
     slug: await createUniqueSlug(input.name),
     banner: banner ?? undefined,
     logo: logo ?? undefined,
+    landingPage: buildDefaultLandingPage({
+      ...input,
+      banner,
+    }),
   });
 
   res.status(201).json({
@@ -60,7 +65,7 @@ export const listEvents = asyncHandler(async (req, res) => {
   res.status(200).json({
     success: true,
     message: "Events loaded",
-    data: events.map(toEventResponse),
+    data: events.map(toEventSummary),
   });
 });
 

@@ -16,7 +16,7 @@ const fileFilter = (req, file, callback) => {
     return;
   }
 
-  callback(new ApiError(400, "Logo must be a JPG, PNG, WEBP, or GIF image"));
+  callback(new ApiError(400, "Image must be a JPG, PNG, WEBP, or GIF"));
 };
 
 export const upload = multer({

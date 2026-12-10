@@ -42,6 +42,14 @@ const EventFormPage = () => {
         <p className="mt-2 text-sm text-slate-600">
           Add the basic details, banner, and logo.
         </p>
+        {isEdit && (
+          <Link
+            to={`/dashboard/events/${eventId}/builder`}
+            className="mt-3 inline-block text-sm font-medium text-teal-700"
+          >
+            Build the landing page
+          </Link>
+        )}
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <EventForm key={eventQuery.data?.id ?? 'new'} event={eventQuery.data} />
         </div>

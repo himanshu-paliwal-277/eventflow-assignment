@@ -1,3 +1,5 @@
+import type { LandingPageConfig } from './landing'
+
 export const eventCategories = [
   'Conference',
   'Workshop',
@@ -30,6 +32,10 @@ export type EventItem = {
   status: 'draft' | 'published' | 'cancelled'
   createdAt: string
   updatedAt: string
+}
+
+export type EventDetails = EventItem & {
+  landingPage: LandingPageConfig
 }
 
 export type RecentRegistration = {

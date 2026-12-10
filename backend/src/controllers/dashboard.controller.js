@@ -1,4 +1,4 @@
-import { Event, toEventResponse } from "../models/event.model.js";
+import { Event, toEventSummary } from "../models/event.model.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 const eventEnd = (event) => new Date(`${event.date}T${event.endTime}:00`);
@@ -30,8 +30,8 @@ export const getDashboard = asyncHandler(async (req, res) => {
       activeEvents: upcomingEvents.filter((event) => event.status !== "cancelled")
         .length,
       totalRegistrations: 0,
-      upcomingEvents: upcomingEvents.map(toEventResponse),
-      pastEvents: pastEvents.map(toEventResponse),
+      upcomingEvents: upcomingEvents.map(toEventSummary),
+      pastEvents: pastEvents.map(toEventSummary),
       recentRegistrations: [],
     },
   });
