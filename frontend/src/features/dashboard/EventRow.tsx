@@ -16,6 +16,9 @@ const EventRow = ({ event }: EventRowProps) => {
           {formatEventWhen(event.date, event.startTime, event.endTime)} · {event.mode} ·{' '}
           {event.venue}
         </span>
+        <span className="mt-1 block text-xs font-medium uppercase tracking-wide text-slate-400">
+          {event.status}
+        </span>
       </span>
       <span className="flex shrink-0 gap-2">
         <Link
@@ -26,9 +29,15 @@ const EventRow = ({ event }: EventRowProps) => {
         </Link>
         <Link
           to={`/dashboard/events/${event.id}/builder`}
-          className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
         >
           Page
+        </Link>
+        <Link
+          to={`/dashboard/events/${event.id}/registration`}
+          className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white hover:bg-teal-800"
+        >
+          Setup
         </Link>
       </span>
     </div>

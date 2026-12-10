@@ -44,12 +44,20 @@ const LandingBuilderPage = () => {
             </h1>
             <p className="mt-2 text-sm text-slate-600">{event.name}</p>
           </div>
-          <Link
-            to={`/dashboard/events/${event.id}/edit`}
-            className="text-sm font-medium text-teal-700"
-          >
-            Edit event details
-          </Link>
+          <div className="flex gap-4">
+            <Link
+              to={`/dashboard/events/${event.id}/edit`}
+              className="text-sm font-medium text-teal-700"
+            >
+              Edit event details
+            </Link>
+            <Link
+              to={`/dashboard/events/${event.id}/registration`}
+              className="text-sm font-medium text-teal-700"
+            >
+              Registration setup
+            </Link>
+          </div>
         </div>
         <div className="mt-8">
           <LandingBuilder key={event.id} event={event} />

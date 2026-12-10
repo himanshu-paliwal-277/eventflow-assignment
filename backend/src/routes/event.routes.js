@@ -6,11 +6,13 @@ import {
   updateEvent,
 } from "../controllers/event.controller.js";
 import { saveLandingPage } from "../controllers/landing.controller.js";
+import { publishEvent, saveRegistrationSetup } from "../controllers/registration.controller.js";
 import { requireAuth } from "../middlewares/auth.middleware.js";
 import { upload } from "../middlewares/upload.middleware.js";
 import { validate } from "../middlewares/validate.middleware.js";
 import { eventSchema } from "../schema/event.schema.js";
 import { landingPageSchema } from "../schema/landing.schema.js";
+import { registrationSetupSchema } from "../schema/registration.schema.js";
 
 export const eventRouter = Router();
 
@@ -25,3 +27,9 @@ eventRouter.post("/", eventImages, validate(eventSchema), createEvent);
 eventRouter.get("/:id", getEvent);
 eventRouter.patch("/:id", eventImages, validate(eventSchema), updateEvent);
 eventRouter.put("/:id/landing-page", validate(landingPageSchema), saveLandingPage);
+eventRouter.put(
+  "/:id/registration",
+  validate(registrationSetupSchema),
+  saveRegistrationSetup
+);
+eventRouter.post("/:id/publish", publishEvent);

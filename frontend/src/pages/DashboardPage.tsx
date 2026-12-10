@@ -103,6 +103,12 @@ const DashboardPage = () => {
                     <p className="text-sm text-slate-500">
                       {registration.email} · {registration.eventName}
                     </p>
+                    <p className="text-sm text-slate-400">
+                      {new Date(registration.createdAt).toLocaleString('en-IN', {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}
+                    </p>
                   </li>
                 ))}
               </ul>

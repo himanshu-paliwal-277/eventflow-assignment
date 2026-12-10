@@ -1,4 +1,10 @@
 import type { LandingPageConfig } from './landing'
+import type {
+  FormField,
+  PublicTicket,
+  RegistrationState,
+  TicketCategory,
+} from './registration'
 
 export const eventCategories = [
   'Conference',
@@ -36,6 +42,24 @@ export type EventItem = {
 
 export type EventDetails = EventItem & {
   landingPage: LandingPageConfig
+  registrationForm: FormField[]
+  tickets: TicketCategory[]
+  registrationOpens: string
+  registrationCloses: string
+  registrationLimit: number
+  registrationCount: number
+}
+
+export type PublicEvent = EventItem & {
+  landingPage: LandingPageConfig
+  registrationForm: FormField[]
+  registrationOpens: string
+  registrationCloses: string
+  registrationLimit: number
+  registrationState: RegistrationState
+  registrationMessage: string | null
+  seatsRemaining: number
+  tickets: PublicTicket[]
 }
 
 export type RecentRegistration = {

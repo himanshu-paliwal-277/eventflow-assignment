@@ -1,10 +1,21 @@
 import mongoose from "mongoose";
 import { resolveLandingPage } from "../utils/landingPage.js";
+import { resolveRegistration } from "../utils/registrationDefaults.js";
 
 const imageSchema = new mongoose.Schema(
   {
     url: { type: String, default: null },
     publicId: { type: String, default: null },
+  },
+  { _id: false }
+);
+
+const ticketSchema = new mongoose.Schema(
+  {
+    id: { type: String, required: true },
+    name: { type: String, required: true },
+    quantity: { type: Number, required: true },
+    sold: { type: Number, default: 0 },
   },
   { _id: false }
 );
@@ -40,6 +51,15 @@ const eventSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       default: null,
     },
+    registrationForm: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
+    tickets: { type: [ticketSchema], default: undefined },
+    registrationOpens: { type: String, default: null },
+    registrationCloses: { type: String, default: null },
+    registrationLimit: { type: Number, default: null },
+    registrationCount: { type: Number, default: 0 },
   },
   { timestamps: true }
 );
@@ -70,4 +90,5 @@ export const toEventSummary = (event) => ({
 export const toEventResponse = (event) => ({
   ...toEventSummary(event),
   landingPage: resolveLandingPage(event),
+  ...resolveRegistration(event),
 });
