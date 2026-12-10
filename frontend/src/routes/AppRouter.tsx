@@ -1,6 +1,7 @@
 import { memo } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import DashboardPage from '../pages/DashboardPage'
+import EventFormPage from '../pages/EventFormPage'
 import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
 import RegisterPage from '../pages/RegisterPage'
@@ -17,6 +18,8 @@ const AppRouter = () => {
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/dashboard/events/new" element={<EventFormPage />} />
+        <Route path="/dashboard/events/:eventId/edit" element={<EventFormPage />} />
       </Route>
       <Route path="*" element={<HomePage />} />
     </Routes>

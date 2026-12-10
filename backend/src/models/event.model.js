@@ -1,0 +1,63 @@
+import mongoose from "mongoose";
+
+const imageSchema = new mongoose.Schema(
+  {
+    url: { type: String, default: null },
+    publicId: { type: String, default: null },
+  },
+  { _id: false }
+);
+
+const eventSchema = new mongoose.Schema(
+  {
+    organizationId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Organization",
+      required: true,
+      index: true,
+    },
+    name: { type: String, required: true, trim: true },
+    slug: { type: String, required: true, unique: true },
+    description: { type: String, required: true, trim: true },
+    category: { type: String, required: true, trim: true },
+    date: { type: String, required: true },
+    startTime: { type: String, required: true },
+    endTime: { type: String, required: true },
+    mode: { type: String, enum: ["online", "offline"], required: true },
+    venue: { type: String, required: true, trim: true },
+    organizerName: { type: String, required: true, trim: true },
+    contactEmail: { type: String, required: true, trim: true, lowercase: true },
+    contactPhone: { type: String, required: true, trim: true },
+    banner: { type: imageSchema, default: () => ({}) },
+    logo: { type: imageSchema, default: () => ({}) },
+    status: {
+      type: String,
+      enum: ["draft", "published", "cancelled"],
+      default: "draft",
+    },
+  },
+  { timestamps: true }
+);
+
+export const Event = mongoose.model("Event", eventSchema);
+
+export const toEventResponse = (event) => ({
+  id: event._id,
+  name: event.name,
+  slug: event.slug,
+  description: event.description,
+  category: event.category,
+  date: event.date,
+  startTime: event.startTime,
+  endTime: event.endTime,
+  mode: event.mode,
+  venue: event.venue,
+  organizerName: event.organizerName,
+  contactEmail: event.contactEmail,
+  contactPhone: event.contactPhone,
+  bannerUrl: event.banner?.url ?? null,
+  logoUrl: event.logo?.url ?? null,
+  status: event.status,
+  createdAt: event.createdAt,
+  updatedAt: event.updatedAt,
+});
