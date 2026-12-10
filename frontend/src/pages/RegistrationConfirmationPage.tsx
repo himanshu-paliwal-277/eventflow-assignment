@@ -3,6 +3,7 @@ import { memo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchConfirmation } from '../api/registration'
 import StatusScreen from '../components/ui/StatusScreen'
+import RegistrationTicket from '../features/registration/RegistrationTicket'
 
 const RegistrationConfirmationPage = () => {
   const { slug, code } = useParams()
@@ -45,9 +46,10 @@ const RegistrationConfirmationPage = () => {
           </p>
           <p className="mt-6 text-sm text-slate-600">
             {confirmation.emailSent
-              ? 'A confirmation email has been sent.'
-              : 'Email is not configured on this server, so keep this registration ID.'}
+              ? 'A confirmation email has been sent. Download the ticket below and keep the registration ID.'
+              : 'Email is not configured on this server, so download the ticket and keep this registration ID.'}
           </p>
+          <RegistrationTicket confirmation={confirmation} />
           <Link
             to={`/event/${confirmation.eventSlug}`}
             className="mt-8 inline-block text-sm font-medium text-teal-700"

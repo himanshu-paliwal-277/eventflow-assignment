@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { memo } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { fetchEvent } from '../api/events'
 import { fetchParticipant } from '../api/participants'
 import AppHeader from '../components/layout/AppHeader'
 import StatusScreen from '../components/ui/StatusScreen'
@@ -19,6 +20,11 @@ const ParticipantDetailPage = () => {
     queryKey: ['participant', eventId, registrationId],
     queryFn: () => fetchParticipant(eventId, registrationId),
     enabled: Boolean(eventId && registrationId),
+  })
+  const eventQuery = useQuery({
+    queryKey: ['event', eventId],
+    queryFn: () => fetchEvent(eventId),
+    enabled: Boolean(eventId),
   })
 
   if (participantQuery.isPending) {
@@ -56,6 +62,14 @@ const ParticipantDetailPage = () => {
             timeStyle: 'short',
           })}
         </p>
+        {eventQuery.data ? (
+          <Link
+            to={`/event/${eventQuery.data.slug}/confirmation/${participant.code}`}
+            className="mt-4 inline-block text-sm font-medium text-teal-700"
+          >
+            Open ticket
+          </Link>
+        ) : null}
         <section className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           {participant.answers.map((answer, index) => (
             <div key={`${answer.label}-${index}`}>

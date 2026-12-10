@@ -17,7 +17,7 @@ const releaseSeat = (eventId, ticketCategoryId) =>
     { $inc: { registrationCount: -1, "tickets.$.sold": -1 } }
   );
 
-const toConfirmation = (registration) => ({
+const toConfirmation = (registration, event) => ({
   code: registration.code,
   eventName: registration.eventName,
   eventSlug: registration.eventSlug,
@@ -25,6 +25,11 @@ const toConfirmation = (registration) => ({
   attendeeName: registration.attendeeName,
   createdAt: registration.createdAt,
   emailSent: registration.emailSent,
+  date: event?.date ?? "",
+  startTime: event?.startTime ?? "",
+  endTime: event?.endTime ?? "",
+  mode: event?.mode ?? "",
+  venue: event?.venue ?? "",
 });
 
 export const saveRegistrationSetup = asyncHandler(async (req, res) => {
@@ -256,7 +261,7 @@ export const registerForEvent = asyncHandler(async (req, res) => {
   res.status(201).json({
     success: true,
     message: "Registration complete",
-    data: toConfirmation(registration),
+    data: toConfirmation(registration, event),
   });
 });
 
@@ -267,9 +272,13 @@ export const getRegistrationConfirmation = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Registration not found");
   }
 
+  const event = await Event.findById(registration.eventId).select(
+    "date startTime endTime mode venue"
+  );
+
   res.status(200).json({
     success: true,
     message: "Registration loaded",
-    data: toConfirmation(registration),
+    data: toConfirmation(registration, event),
   });
 });

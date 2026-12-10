@@ -51,4 +51,9 @@ export type RegistrationConfirmation = {
   attendeeName: string
   createdAt: string
   emailSent: boolean
+  date: string
+  startTime: string
+  endTime: string
+  mode: string
+  venue: string
 }
