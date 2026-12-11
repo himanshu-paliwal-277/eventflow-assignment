@@ -32,7 +32,7 @@ export const adminLogin = asyncHandler(async (req, res) => {
     throw new ApiError(401, "Email or password is incorrect");
   }
 
-  setAdminCookie(res, signAdminToken(admin._id.toString()));
+  setAdminCookie(res, signAdminToken(admin._id.toString()), req.get("origin"));
   res.status(200).json({
     success: true,
     message: "Logged in",
@@ -41,7 +41,7 @@ export const adminLogin = asyncHandler(async (req, res) => {
 });
 
 export const adminLogout = asyncHandler(async (req, res) => {
-  clearAdminCookie(res);
+  clearAdminCookie(res, req.get("origin"));
   res.status(200).json({
     success: true,
     message: "Logged out",

@@ -6,8 +6,8 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 import { clearAuthCookie, setAuthCookie } from "../utils/cookies.js";
 import { signAuthToken } from "../utils/token.js";
 
-const sendOrganization = (res, statusCode, message, organization) => {
-  setAuthCookie(res, signAuthToken(organization._id.toString()));
+const sendOrganization = (req, res, statusCode, message, organization) => {
+  setAuthCookie(res, signAuthToken(organization._id.toString()), req.get("origin"));
   res.status(statusCode).json({
     success: true,
     message,
@@ -42,7 +42,7 @@ export const register = asyncHandler(async (req, res) => {
     logo,
   });
 
-  sendOrganization(res, 201, "Account created", organization);
+  sendOrganization(req, res, 201, "Account created", organization);
 });
 
 export const login = asyncHandler(async (req, res) => {
@@ -62,11 +62,11 @@ export const login = asyncHandler(async (req, res) => {
     throw new ApiError(403, "This organization has been deactivated");
   }
 
-  sendOrganization(res, 200, "Logged in", organization);
+  sendOrganization(req, res, 200, "Logged in", organization);
 });
 
 export const logout = asyncHandler(async (req, res) => {
-  clearAuthCookie(res);
+  clearAuthCookie(res, req.get("origin"));
   res.status(200).json({
     success: true,
     message: "Logged out",
