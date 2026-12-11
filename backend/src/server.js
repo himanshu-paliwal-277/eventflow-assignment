@@ -10,11 +10,13 @@ const start = async () => {
   await ensureAdmin();
 
   app.listen(env.PORT, () => {
-    console.log(`Server running on port ${env.PORT}`);
+    console.log(`🚀 Server running on port ${env.PORT}`);
     console.log(
-      `Cloudinary: ${isCloudinaryConfigured ? "configured" : "not configured"}`
+      `🔒 Cloudinary: ${isCloudinaryConfigured ? "configured 🔒" : "not configured 🔒"}`,
     );
-    console.log(`Email: ${isMailConfigured ? "configured" : "not configured"}`);
+    console.log(
+      `📧 Email: ${isMailConfigured ? "configured" : "not configured"}`,
+    );
   });
 };
 
