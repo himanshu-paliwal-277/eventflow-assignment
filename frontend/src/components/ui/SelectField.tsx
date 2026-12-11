@@ -1,4 +1,5 @@
 import { memo, type SelectHTMLAttributes } from 'react'
+import FieldLabel from './FieldLabel'
 
 type SelectOption = {
   value: string
@@ -17,15 +18,17 @@ const SelectField = ({
   options,
   id,
   className = '',
+  required,
   ...props
 }: SelectFieldProps) => {
   const fieldId = id ?? props.name
 
   return (
     <label className="block" htmlFor={fieldId}>
-      <span className="mb-1.5 block text-sm font-medium text-slate-700">{label}</span>
+      <FieldLabel label={label} required={required} />
       <select
         id={fieldId}
+        required={required}
         className={`h-11 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 ${error ? 'border-red-400' : 'border-slate-300'} ${className}`}
         {...props}
       >

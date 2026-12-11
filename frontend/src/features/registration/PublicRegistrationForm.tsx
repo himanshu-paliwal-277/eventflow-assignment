@@ -128,7 +128,9 @@ const PublicRegistrationForm = ({ event }: PublicRegistrationFormProps) => {
           >
             {formError && <Alert>{formError}</Alert>}
             <fieldset className="space-y-2">
-              <legend className="mb-2 text-sm font-medium text-slate-700">Ticket</legend>
+              <legend className="mb-2 text-sm font-medium text-slate-700">
+                Ticket<span className="text-red-600"> *</span>
+              </legend>
               {event.tickets.map((ticket) => (
                 <label
                   key={ticket.id}
@@ -174,6 +176,7 @@ const PublicRegistrationForm = ({ event }: PublicRegistrationFormProps) => {
                   <SelectField
                     key={field.id}
                     label={field.label}
+                    required={field.required}
                     value={typeof answers[field.id] === 'string' ? answers[field.id] : ''}
                     error={fieldErrors[field.id]}
                     options={[
@@ -236,7 +239,10 @@ const PublicRegistrationForm = ({ event }: PublicRegistrationFormProps) => {
                 const selected = answers[field.id]
                 return (
                   <fieldset key={field.id}>
-                    <legend className="mb-2 text-sm font-medium text-slate-700">{field.label}</legend>
+                    <legend className="mb-2 text-sm font-medium text-slate-700">
+                      {field.label}
+                      {field.required && <span className="text-red-600"> *</span>}
+                    </legend>
                     <div className="space-y-2">
                       {field.options.map((option) => (
                         <label key={option} className="flex items-center gap-2 text-sm text-slate-800">

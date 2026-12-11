@@ -57,6 +57,7 @@ const AdminLoginPage = () => {
         <TextField
           label="Email"
           type="email"
+          required
           value={email}
           error={fieldErrors.email}
           onChange={(event) => setEmail(event.target.value)}
@@ -64,6 +65,7 @@ const AdminLoginPage = () => {
         <TextField
           label="Password"
           type="password"
+          required
           value={password}
           error={fieldErrors.password}
           onChange={(event) => setPassword(event.target.value)}

@@ -48,6 +48,7 @@ const LoginForm = () => {
       <TextField
         label="Email"
         name="email"
+        required
         type="email"
         autoComplete="email"
         value={email}
@@ -57,6 +58,7 @@ const LoginForm = () => {
       <TextField
         label="Password"
         name="password"
+        required
         type="password"
         autoComplete="current-password"
         value={password}

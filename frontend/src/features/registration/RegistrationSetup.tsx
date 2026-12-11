@@ -175,11 +175,13 @@ const RegistrationSetup = ({ event }: RegistrationSetupProps) => {
               <div className="space-y-4">
                 <TextField
                   label="Label"
+                  required
                   value={field.label}
                   onChange={(change) => updateField(field.id, { ...field, label: change.target.value })}
                 />
                 <SelectField
                   label="Type"
+                  required
                   value={field.type}
                   options={fieldTypeOptions}
                   onChange={(change) => {
@@ -206,7 +208,9 @@ const RegistrationSetup = ({ event }: RegistrationSetupProps) => {
                 </label>
                 {isChoiceField(field.type) && (
                   <div className="space-y-2">
-                    <p className="text-sm font-medium text-slate-700">Options</p>
+                    <p className="text-sm font-medium text-slate-700">
+                      Options<span className="text-red-600"> *</span>
+                    </p>
                     {field.options.map((option, optionIndex) => (
                       <div key={`${field.id}-${optionIndex}`} className="flex gap-2">
                         <input
@@ -256,6 +260,7 @@ const RegistrationSetup = ({ event }: RegistrationSetupProps) => {
           <TextField
             label="Opens"
             type="date"
+            required
             value={registrationOpens}
             onChange={(change) => {
               setNote('')
@@ -265,6 +270,7 @@ const RegistrationSetup = ({ event }: RegistrationSetupProps) => {
           <TextField
             label="Closes"
             type="date"
+            required
             value={registrationCloses}
             onChange={(change) => {
               setNote('')
@@ -274,6 +280,7 @@ const RegistrationSetup = ({ event }: RegistrationSetupProps) => {
           <TextField
             label="Event limit"
             type="number"
+            required
             min={1}
             value={registrationLimit}
             onChange={(change) => {
@@ -287,6 +294,7 @@ const RegistrationSetup = ({ event }: RegistrationSetupProps) => {
             <div key={ticket.id} className="grid gap-3 rounded-xl border border-slate-200 p-4 sm:grid-cols-[1fr_8rem_auto]">
               <TextField
                 label="Ticket name"
+                required
                 value={ticket.name}
                 onChange={(change) => {
                   setNote('')
@@ -300,6 +308,7 @@ const RegistrationSetup = ({ event }: RegistrationSetupProps) => {
               <TextField
                 label="Quantity"
                 type="number"
+                required
                 min={1}
                 value={ticket.quantity}
                 onChange={(change) => {

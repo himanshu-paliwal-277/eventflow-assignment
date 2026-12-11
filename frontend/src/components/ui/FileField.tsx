@@ -1,4 +1,5 @@
 import { memo, type InputHTMLAttributes } from 'react'
+import FieldLabel from './FieldLabel'
 
 type FileFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
@@ -12,16 +13,18 @@ const FileField = ({
   fileName,
   id,
   className = '',
+  required,
   ...props
 }: FileFieldProps) => {
   const fieldId = id ?? props.name
 
   return (
     <label className="block" htmlFor={fieldId}>
-      <span className="mb-1.5 block text-sm font-medium text-slate-700">{label}</span>
+      <FieldLabel label={label} required={required} />
       <input
         id={fieldId}
         type="file"
+        required={required}
         className={`block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-teal-800 hover:file:bg-teal-100 ${className}`}
         {...props}
       />

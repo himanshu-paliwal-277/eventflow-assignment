@@ -69,6 +69,7 @@ const RegisterForm = () => {
       <TextField
         label="Organization name"
         name="name"
+        required
         autoComplete="organization"
         value={form.name}
         error={fieldErrors.name}
@@ -77,6 +78,7 @@ const RegisterForm = () => {
       <TextField
         label="Email"
         name="email"
+        required
         type="email"
         autoComplete="email"
         value={form.email}
@@ -86,6 +88,7 @@ const RegisterForm = () => {
       <TextField
         label="Phone"
         name="phone"
+        required
         type="tel"
         autoComplete="tel"
         value={form.phone}
@@ -95,6 +98,7 @@ const RegisterForm = () => {
       <TextField
         label="Password"
         name="password"
+        required
         type="password"
         autoComplete="new-password"
         value={form.password}

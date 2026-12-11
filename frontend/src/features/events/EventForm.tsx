@@ -136,6 +136,7 @@ const EventForm = ({ event }: EventFormProps) => {
       <TextField
         label="Event name"
         name="name"
+        required
         value={form.name}
         error={fieldErrors.name}
         onChange={(input) => updateField('name', input.target.value)}
@@ -143,6 +144,7 @@ const EventForm = ({ event }: EventFormProps) => {
       <TextArea
         label="Description"
         name="description"
+        required
         value={form.description}
         error={fieldErrors.description}
         onChange={(input) => updateField('description', input.target.value)}
@@ -151,6 +153,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <SelectField
           label="Category"
           name="category"
+          required
           value={form.category}
           error={fieldErrors.category}
           options={[
@@ -162,6 +165,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <SelectField
           label="Event mode"
           name="mode"
+          required
           value={form.mode}
           error={fieldErrors.mode}
           options={[
@@ -173,6 +177,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <TextField
           label="Date"
           name="date"
+          required
           type="date"
           value={form.date}
           error={fieldErrors.date}
@@ -181,6 +186,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <TextField
           label="Venue or meeting link"
           name="venue"
+          required
           value={form.venue}
           error={fieldErrors.venue}
           onChange={(input) => updateField('venue', input.target.value)}
@@ -188,6 +194,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <TextField
           label="Start time"
           name="startTime"
+          required
           type="time"
           value={form.startTime}
           error={fieldErrors.startTime}
@@ -196,6 +203,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <TextField
           label="End time"
           name="endTime"
+          required
           type="time"
           value={form.endTime}
           error={fieldErrors.endTime}
@@ -204,6 +212,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <TextField
           label="Organizer name"
           name="organizerName"
+          required
           value={form.organizerName}
           error={fieldErrors.organizerName}
           onChange={(input) => updateField('organizerName', input.target.value)}
@@ -211,6 +220,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <TextField
           label="Contact email"
           name="contactEmail"
+          required
           type="email"
           value={form.contactEmail}
           error={fieldErrors.contactEmail}
@@ -219,6 +229,7 @@ const EventForm = ({ event }: EventFormProps) => {
         <TextField
           label="Contact phone"
           name="contactPhone"
+          required
           type="tel"
           value={form.contactPhone}
           error={fieldErrors.contactPhone}
